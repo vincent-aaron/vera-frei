@@ -43,7 +43,7 @@ def _norm(text: str) -> str:   # same normalisation as vera/apply/answers.py
 
 # A drive letter, a network or home path, a parent-folder hop, or a secrets file: an "answer" like this is an attempt
 # to make the form engine upload a file from the laptop. Answers are words, never paths.
-PATH_LIKE = re.compile(r"(^|\s)[a-z]:[\\/]|\\\\|(^|\s)~[\\/]|\.\.[\\/]|(^|[\\/\s])\.env\b|%[a-z_]+%|[\\/](users|windows|appdata|etc|home)[\\/]|file:", re.I)
+PATH_LIKE = re.compile(r"(^|\s)[a-z]:[\\/]|\\\\|(^|\s)~[\\/]|\.\.[\\/]|(^|[\\/\s])\.env\b|%[a-z_]+%|[\\/](users|windows|appdata|etc|home)[\\/]|(^|\s)/(?!/)[A-Za-z0-9._~+-]+(?:/[A-Za-z0-9._~+-]+)*|file:", re.I)
 MAX_ANSWER = 1500
 
 
